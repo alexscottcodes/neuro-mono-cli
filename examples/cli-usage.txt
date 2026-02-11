@@ -1,0 +1,149 @@
+# CLI Usage Examples
+
+This document provides practical examples for using the NeuroMono CLI tool.
+
+## Basic Usage
+
+### Install globally (optional)
+```bash
+npm install -g neuro-mono
+```
+
+Or use with npx (no installation needed):
+```bash
+npx neuro-mono --help
+```
+
+## Convert Audio Files
+
+### Simple conversion
+```bash
+neuro-mono convert input.wav output.wav
+```
+
+### Using presets
+```bash
+# Voice/Podcast - optimized for speech
+neuro-mono convert podcast.wav podcast-mono.wav --preset voice
+
+# Music - maximum quality
+neuro-mono convert song.wav song-mono.wav --preset music
+
+# Fast - quick processing
+neuro-mono convert long-audio.wav mono.wav --preset fast
+```
+
+### Custom settings
+```bash
+# High quality conversion
+neuro-mono convert stereo.wav mono.wav \
+  --width 0.9 \
+  --richness 0.95 \
+  --quality 1.0
+
+# Volume boost
+neuro-mono convert quiet.wav loud-mono.wav --volume 1.5
+
+# Resample during conversion
+neuro-mono convert input-48k.wav output-44k.wav --sample-rate 44100
+
+# Fast processing
+neuro-mono convert large.wav mono.wav \
+  --quality 0.5 \
+  --no-spectral
+```
+
+## Analyze Audio
+
+### Human-readable output
+```bash
+neuro-mono analyze song.wav
+```
+
+### JSON output (for scripts)
+```bash
+neuro-mono analyze song.wav --json > analysis.json
+```
+
+### Analyze multiple files
+```bash
+for file in *.wav; do
+  echo "Analyzing $file..."
+  neuro-mono analyze "$file" --json
+done
+```
+
+## Batch Processing
+
+### Convert all WAV files in a directory
+```bash
+mkdir mono
+for file in *.wav; do
+  neuro-mono convert "$file" "mono/${file%.wav}-mono.wav"
+done
+```
+
+### Convert with different settings based on file type
+```bash
+# Convert podcasts
+neuro-mono convert podcast.wav podcast-mono.wav --preset voice
+
+# Convert music
+neuro-mono convert music.wav music-mono.wav --preset music
+```
+
+## Common Workflows
+
+### Prepare audio for voiceover work
+```bash
+neuro-mono convert interview.wav interview-mono.wav \
+  --preset voice \
+  --volume 1.3
+```
+
+### Downsample and convert for web
+```bash
+neuro-mono convert master.wav web-ready-mono.wav \
+  --sample-rate 44100 \
+  --preset fast
+```
+
+### Quick preview conversion
+```bash
+neuro-mono convert full-track.wav preview-mono.wav \
+  --preset fast \
+  --quality 0.3
+```
+
+## Tips
+
+1. **Use presets first**: Start with a preset and adjust only if needed
+2. **Check analysis first**: Run `neuro-mono analyze` on your file to understand its characteristics
+3. **Batch processing**: Use shell scripts to process multiple files
+4. **Volume compensation**: If the output is too quiet, try increasing `--volume` to 1.2-1.5
+5. **Quality vs Speed**: For most use cases, the default quality (0.8) is a good balance
+
+## Integration Examples
+
+### With ffmpeg (convert MP3 to mono)
+```bash
+# First convert MP3 to WAV, then to mono
+ffmpeg -i input.mp3 -f wav - | neuro-mono convert - output.wav
+```
+
+### Watch directory and auto-convert (Linux/Mac)
+```bash
+# Using inotifywait (requires inotify-tools)
+while inotifywait -e close_write /path/to/input; do
+  for file in /path/to/input/*.wav; do
+    neuro-mono convert "$file" "/path/to/output/$(basename $file .wav)-mono.wav"
+  done
+done
+```
+
+### Process audio from URL
+```bash
+# Download and convert in one step
+curl -O https://example.com/audio.wav
+neuro-mono convert audio.wav audio-mono.wav
+```

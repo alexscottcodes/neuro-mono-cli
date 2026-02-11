@@ -9,6 +9,9 @@
     "test": "jest",
     "prepublishOnly": "npm run build"
   },
+  "bin": {
+    "neuro-mono": "./dist/cli.js"
+  },
   "keywords": [
     "audio",
     "stereo",
@@ -16,7 +19,11 @@
     "neural-network",
     "audio-processing",
     "dsp",
-    "sound"
+    "sound",
+    "cli",
+    "command-line",
+    "audio-converter",
+    "wav"
   ],
   "author": "Alexander P. Scott",
   "license": "MIT",
@@ -27,7 +34,10 @@
     "ts-jest": "^29.1.2",
     "typescript": "^5.3.3"
   },
-  "dependencies": {},
+  "dependencies": {
+    "commander": "^12.0.0",
+    "wav": "^1.0.2"
+  },
   "engines": {
     "node": ">=16.0.0"
   }

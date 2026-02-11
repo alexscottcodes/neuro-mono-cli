@@ -13,8 +13,24 @@ Neural network-based intelligent stereo to mono audio conversion that preserves 
 
 ## Installation
 
+### Library
+
 ```bash
 npm install neuro-mono
+```
+
+### CLI Tool
+
+When installing this package, you'll get a command-line tool called `neuro-mono`:
+
+```bash
+npm install -g neuro-mono
+```
+
+Or use it directly from a local installation:
+
+```bash
+npx neuro-mono --help
 ```
 
 ## Quick Start
@@ -273,6 +289,108 @@ NeuroMono works in any JavaScript environment:
 - ✅ Modern browsers (Chrome, Firefox, Safari, Edge)
 - ✅ Electron
 - ✅ React Native (with appropriate audio buffer handling)
+
+## CLI Tool
+
+NeuroMono includes a command-line interface for converting audio files directly from the terminal.
+
+### Convert Audio to Mono
+
+Convert a stereo WAV file to mono:
+
+```bash
+neuro-mono convert input.wav output.wav
+```
+
+### Conversion Options
+
+Customize the conversion with various options:
+
+```bash
+neuro-mono convert input.wav output.wav \
+  --width 0.8 \
+  --richness 0.9 \
+  --volume 1.2 \
+  --quality 0.9
+```
+
+**Options:**
+- `-w, --width <level>` - Preserve stereo width (0.0-1.0, default: 0.7)
+- `-r, --richness <level>` - Preserve audio richness (0.0-1.0, default: 0.8)
+- `-v, --volume <factor>` - Volume compensation (0.5-2.0, default: 1.1)
+- `-q, --quality <level>` - Processing quality (0.0-1.0, default: 0.8)
+- `-s, --sample-rate <rate>` - Target sample rate (optional)
+- `--no-spectral` - Disable spectral analysis
+- `--preset <name>` - Use a preset (voice, music, fast)
+
+### Using Presets
+
+Pre-configured presets for common use cases:
+
+```bash
+# Voice/Podcast preset
+neuro-mono convert podcast.wav podcast-mono.wav --preset voice
+
+# Music preset
+neuro-mono convert song.wav song-mono.wav --preset music
+
+# Fast processing
+neuro-mono convert audio.wav audio-mono.wav --preset fast
+```
+
+List all available presets:
+
+```bash
+neuro-mono presets
+```
+
+### Analyze Audio
+
+Analyze stereo characteristics without converting:
+
+```bash
+neuro-mono analyze input.wav
+```
+
+Output as JSON:
+
+```bash
+neuro-mono analyze input.wav --json
+```
+
+### Command Reference
+
+```bash
+# Show help
+neuro-mono --help
+
+# Show help for a specific command
+neuro-mono convert --help
+neuro-mono analyze --help
+neuro-mono presets --help
+```
+
+### CLI Examples
+
+**Convert with maximum quality:**
+```bash
+neuro-mono convert stereo.wav mono.wav --width 0.9 --richness 0.95 --quality 1.0
+```
+
+**Convert with volume boost:**
+```bash
+neuro-mono convert input.wav output.wav --volume 1.5
+```
+
+**Resample during conversion:**
+```bash
+neuro-mono convert input-48k.wav output-44k.wav --sample-rate 44100
+```
+
+**Fast processing for large files:**
+```bash
+neuro-mono convert long-audio.wav mono.wav --quality 0.5 --no-spectral
+```
 
 ## HTML Demo
 
