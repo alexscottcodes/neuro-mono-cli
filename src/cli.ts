@@ -24,7 +24,7 @@ program
   .option('-s, --sample-rate <rate>', 'Target sample rate (use source if not specified)')
   .option('--no-spectral', 'Disable spectral analysis')
   .option('--preset <name>', 'Use preset configuration (voice, music, fast)', '')
-  .action(async (input: string, output: string, options) => {
+  .action(async (input: string, output: string, options: any) => {
     try {
       const converter = createConverter();
 
@@ -65,7 +65,7 @@ program
   .description('Analyze stereo audio characteristics')
   .argument('<input>', 'Input WAV file path')
   .option('-j, --json', 'Output in JSON format')
-  .action(async (input: string, options) => {
+  .action(async (input: string, options: any) => {
     try {
       console.log(`Analyzing: ${input}`);
       const buffer = await readWavFile(input);
@@ -145,7 +145,7 @@ function readWavFile(filePath: string): Promise<AudioBuffer> {
     let leftData: Float32Array | null = null;
     let rightData: Float32Array | null = null;
 
-    reader.on('format', (format) => {
+    reader.on('format', (format: any) => {
       if (format.channels < 1 || format.channels > 2) {
         reject(new Error(`Unsupported channel count: ${format.channels}. Only mono and stereo are supported.`));
         return;
